@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未來60天台股加權指數年線是否會出現下彎｜第18組 5頁16:9簡報</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at top center, #0f172a 0%, #050811 100%);
+      color: #f1f5f9;
+      margin: 0;
+      padding: 0;
+    }
+    /* 16:9 寬螢幕簡報畫布容器 */
+    .slide-stage {
+      width: 100%;
+      max-width: 1440px;
+      aspect-ratio: 16 / 9;
+      min-height: 700px;
+      background: linear-gradient(145deg, #0b1222 0%, #070b14 60%, #0c1528 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 40px rgba(14, 165, 233, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 1024px) {
+      .slide-stage {
+        aspect-ratio: auto;
+        min-height: auto;
+        overflow: visible;
+      }
+    }
+    /* 全螢幕簡報模式 */
+    .fullscreen-mode .slide-stage {
+      max-width: 100vw;
+      width: 100vw;
+      height: calc(100vh - 56px);
+      aspect-ratio: auto;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+    .card-box {
+      background: linear-gradient(160deg, rgba(20, 30, 51, 0.88), rgba(11, 18, 34, 0.94));
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      backdrop-filter: blur(8px);
+    }
+    .card-accent {
+      background: linear-gradient(160deg, rgba(24, 38, 66, 0.92), rgba(12, 20, 38, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .nav-pill-active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: rgba(125, 211, 252, 0.6);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45);
+    }
+    .slide-fade {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* 列印時自動展開所有 5 頁投影片並設定 16:9 橫向分頁 */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.4cm;
+      }
+      body {
+        background: #070b14 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .slide-page {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 16px;
+      }
+      .slide-stage {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        max-width: 100%;
+        min-height: 680px;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body id="app-body" class="min-h-screen flex flex-col justify-between items-center py-2 sm:py-3 px-2 sm:px-4 selection:bg-sky-500 selection:text-white">
+
+  <!-- ======================================================================= -->
+  <!-- 簡報主畫布區 (16:9 寬螢幕比例，共 5 頁)                                  -->
+  <!-- ======================================================================= -->
+  <main class="w-full flex-1 flex items-center justify-center my-auto">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 1：首頁 / 封面頁 (組員資料與專題核心概覽)                         -->
+    <!-- ===================================================================== -->
+    <section id="slide-1" class="slide-page slide-stage grid-bg rounded-2xl p-6 sm:p-10 lg:p-12 flex flex-col justify-between slide-fade">
+      <!-- 頂部標籤與日期 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-bold tracking-wider">
+            第 18 組 專題研究簡報
+          </span>
+          <span class="text-xs sm:text-sm text-slate-400 font-medium">
+            單元 4 實證報告｜台股加權指數（TAIEX）技術結構與量化模擬
+          </span>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-slate-300 bg-slate-900/90 px-3.5 py-1.5 rounded-xl border border-slate-700/80">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          資料基準：115/11/26 ～ 115/12/02
+        </div>
+      </div>
+
+      <!-- 中央主標題與副標題區 -->
+      <div class="my-auto py-4 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+          核心研究命題（464 個交易日實證基底 ＋ 未來 60 日扣抵推演）
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-black text-white leading-[1.18] tracking-tight">
+          未來 <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">60 天</span>台股加權指數<br class="hidden sm:inline" />
+          年線（240MA）是否會出現下彎？
+        </h1>
+
+        <p class="text-base sm:text-xl text-slate-300 font-medium max-w-4xl leading-relaxed">
+          當期盤勢指標診斷、240 日均線扣抵結構推演與蒙地卡羅（Monte Carlo）多情境機率模擬
+        </p>
+
+        <!-- 核心數據預覽三卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="card-box rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-400">
+            <div class="text-xs text-slate-400 font-semibold">115/11/26 年線攻防診斷基準</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300 font-mono mt-1">39,151.81 <span class="text-xs font-sans font-normal text-slate-400">點</span></div>
+            <p class="text-xs text-slate-300 mt-1.5">10月高點 49,968 點最大回檔 -29.07%，緊貼年線多空對決</p>
+          </div>
+
+          <div class="card-box rounded-2xl p-4 sm:p-5 border-l-4 border-l-sky-400">
+            <div class="text-xs text-slate-400 font-semibold">115/12/02 最新收盤與年線位階</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-sky-300 font-mono mt-1">41,252.01 <span class="text-xs font-sans font-normal text-slate-400">點</span></div>
+            <p class="text-xs text-slate-300 mt-1.5">240MA 為 <span class="font-mono text-white font-semibold">39,819.88</span> 點；已收復費波南西 0.618（41,056 點）</p>
+          </div>
+
+          <div class="card-accent rounded-2xl p-4 sm:p-5 border-l-4 border-l-emerald-400">
+            <div class="text-xs text-emerald-300 font-semibold">蒙地卡羅實證核心結論</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono mt-1">0.81% ~ 26.81%</div>
+            <p class="text-xs text-slate-200 mt-1.5">未來 60 日扣抵均價僅 <span class="font-mono text-emerald-300 font-semibold">31,049</span> 點，短期下彎機率受控；真正風險在 60 日後</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部組員資料與簡報架構導覽 -->
+      <div class="pt-4 border-t border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- 組員資料區塊 -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs sm:text-sm font-bold">
+            第 18 組組員名單
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold">
+              章筱葶 <span class="font-mono text-sky-400 text-xs ml-1">413570234</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold">
+              劉家碩
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold">
+              張鈺屏
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold">
+              賴品潔
+            </span>
+          </div>
+        </div>
+
+        <!-- 簡報 4 頁大綱快速跳轉 -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
+          <button onclick="goToSlide(2)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">P1 AI vs 自己看法</button>
+          <button onclick="goToSlide(3)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">P2 市場預期落差</button>
+          <button onclick="goToSlide(4)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">P3 預測方式與邏輯</button>
+          <button onclick="goToSlide(5)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">P4 實證數據與模擬</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 2：簡報第 1 頁 — 當期即時指標分析：(1) AI 看法 vs (2) 自己看法  -->
+    <!-- ===================================================================== -->
+    <section id="slide-2" class="slide-page slide-stage hidden rounded-2xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between slide-fade">
+      <!-- 頁首標題 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold">
+            SLIDE 02 / 簡報第 1 頁
+          </span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-white">
+            當期即時經濟與盤勢指標分析：<span class="text-amber-300">(1) AI 的看法</span> vs. <span class="text-emerald-300">(2) 自己的看法</span>
+          </h2>
+        </div>
+        <span class="text-xs text-slate-400 font-mono">基準：11/26 (39,151.81) → 12/02 (41,252.01)</span>
+      </div>
+
+      <!-- 頂部 4 個即時關鍵指標列 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-2.5">
+        <div class="card-box rounded-xl p-3">
+          <div class="flex justify-between items-center text-[11px] text-slate-400">
+            <span>波段高點與最大修正</span>
+            <span class="text-rose-400 font-bold">-29.07%</span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-white font-mono mt-0.5">49,968 → 35,442.41</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">跌幅達 <span class="font-mono text-rose-300">9,082.83</span> 點，符合技術性熊市定義</div>
+        </div>
+
+        <div class="card-box rounded-xl p-3">
+          <div class="flex justify-between items-center text-[11px] text-slate-400">
+            <span>11/26 攻防與權值背離</span>
+            <span class="text-amber-400 font-bold">年線 39,100~39,500</span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-amber-300 font-mono mt-0.5">39,151.81 <span class="text-xs text-emerald-400">(+956)</span></div>
+          <div class="text-[11px] text-slate-300 mt-0.5">大漲 956 點當日，<span class="text-rose-300 font-semibold">台積電反收跌 0.23%</span></div>
+        </div>
+
+        <div class="card-box rounded-xl p-3">
+          <div class="flex justify-between items-center text-[11px] text-slate-400">
+            <span>12/02 最新收盤與波動</span>
+            <span class="text-sky-400 font-bold">ATR14 = 1,744.44</span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-emerald-400 font-mono mt-0.5">41,252.01 <span class="text-xs text-sky-300">(240MA: 39,820)</span></div>
+          <div class="text-[11px] text-slate-300 mt-0.5">已超越費波南西 0.618 強勢反彈位 <span class="font-mono text-sky-300">41,055.60</span></div>
+        </div>
+
+        <div class="card-box rounded-xl p-3">
+          <div class="flex justify-between items-center text-[11px] text-slate-400">
+            <span>籌碼面三大結構阻力</span>
+            <span class="text-rose-400 font-bold">外資賣超 &gt;3.4兆</span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-rose-300 font-mono mt-0.5">融資 4,300 億元</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">11/25 爆 1.22 兆天量重挫，融資逆勢增近 200 億</div>
+        </div>
+      </div>
+
+      <!-- 主體區：左欄 AI 看法 + 中欄 自己看法 + 右欄 費波南西圖表 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 flex-1 min-h-0">
+        <!-- (1) AI 的看法 -->
+        <div class="lg:col-span-4 card-box rounded-2xl p-4 border-t-4 border-t-amber-400 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">(1) AI 的看法（《單元4.pdf》系統診斷）</span>
+              <span class="text-xs font-bold text-rose-400">偏空警覺</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-white mb-2">
+              結論：未來 60 日年線「高機率轉為下彎」
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-200 leading-relaxed">
+              <li class="flex gap-2">
+                <span class="text-amber-400 font-bold shrink-0">•</span>
+                <span><strong class="text-amber-200">扣抵快速墊高：</strong>對應 2025 年底至 2026 年初主升段，扣抵基準將由 36,000~38,000 點墊高至 <strong class="text-white">40,000 點以上</strong>；若指數無法站穩 41,000~42,000 點，下彎將成數學必然。</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-amber-400 font-bold shrink-0">•</span>
+                <span><strong class="text-amber-200">籌碼三重阻力：</strong>4 萬點以上解套賣壓沉重（11/24 觸 40,122 點即爆 1.22 兆重挫）、融資 4,300 億未清、外資年賣超逾 3.4 兆。</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-amber-400 font-bold shrink-0">•</span>
+                <span><strong class="text-amber-200">歷史熊市借鏡：</strong>2000 網路泡沫、2015 電子庫存、2022 聯準會升息，皆於跌破年線後 <strong class="text-rose-300">40~50 個交易日</strong>正式下彎。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] text-amber-300/90">
+            AI 提出扭轉三大條件：站穩 41,500 點、融資減肥 10~15% 且外資轉買、台積電與 AI 領漲。
+          </div>
+        </div>
+
+        <!-- (2) 自己的看法 -->
+        <div class="lg:col-span-4 card-accent rounded-2xl p-4 border-t-4 border-t-emerald-400 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">(2) 自己的看法（第18組實證檢驗）</span>
+              <span class="text-xs font-bold text-emerald-400">分階段修正</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-white mb-2">
+              結論：60 日內下彎機率低（&lt;27%），風險在 60 日後
+            </h3>
+            <ul class="space-y-2 text-xs text-slate-200 leading-relaxed">
+              <li class="flex gap-2">
+                <span class="text-emerald-400 font-bold shrink-0">•</span>
+                <span><strong class="text-emerald-200">精確扣抵時間軸修正：</strong>AI 將 2027 年初的高扣抵區提前套用在未來 60 日；實證顯示 115/12/02 往後 60 日扣抵的是 <strong class="text-white">114/12/05～115/03/12（27,468～35,414 點，均價 31,049 點）</strong>，具逾萬點緩衝保護。</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-emerald-400 font-bold shrink-0">•</span>
+                <span><strong class="text-emerald-200">最新價格已強勢收復：</strong>12/02 指數已彈升至 <strong class="text-sky-300">41,252.01 點</strong>，突破費波南西 0.618（41,056 點），距離扭轉門檻 41,500 點僅差 248 點。</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="text-emerald-400 font-bold shrink-0">•</span>
+                <span><strong class="text-emerald-200">兩階段風險界定：</strong>未來 60 日除非再次暴跌破 3.1 萬點，否則年線仍具上揚慣性；真正結構考驗落於 <strong class="text-amber-300">第 61～120 日</strong>扣抵 4 萬點高基期時。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] text-emerald-300/90">
+            我們認同 AI 對籌碼面與 CSP 變現疑慮的警示，但透過精確日期對照修正了時間軸落點。
+          </div>
+        </div>
+
+        <!-- 右欄：費波南西回撤位階與最新價格對照圖 -->
+        <div class="lg:col-span-4 card-box rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white">費波南西反彈位階 vs. 扣抵均價</h3>
+            <p class="text-[11px] text-slate-400">低點 35,442.41 至高點 49,968 點黃金分割驗證</p>
+          </div>
+          <div class="relative flex-1 min-h-[195px] my-1">
+            <canvas id="slide2FiboChart"></canvas>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+            <div>
+              <div class="text-slate-400">弱勢 0.382</div>
+              <div class="font-mono font-bold text-slate-200">38,912</div>
+            </div>
+            <div>
+              <div class="text-slate-400">中度 0.500</div>
+              <div class="font-mono font-bold text-amber-300">39,984</div>
+            </div>
+            <div>
+              <div class="text-sky-300 font-semibold">強勢 0.618</div>
+              <div class="font-mono font-bold text-emerald-400">41,056 ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 頁尾註記 -->
+      <div class="pt-2.5 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+        <span>第 18 組：章筱葶、劉家碩、張鈺屏、賴品潔</span>
+        <span>資料來源：《單元4.pdf》盤勢診斷報告、《年線下彎.xlsx》加權指數歷史日資料</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 3：簡報第 2 頁 — (3) 當期資料與市場預期落差及原因解釋            -->
+    <!-- ===================================================================== -->
+    <section id="slide-3" class="slide-page slide-stage hidden rounded-2xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between slide-fade">
+      <!-- 頁首標題 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold">
+            SLIDE 03 / 簡報第 2 頁
+          </span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-white">
+            (3) 當期公布的資料與市場原先的預期落差多少？解釋這個落差
+          </h2>
+        </div>
+        <span class="text-xs text-rose-300 font-semibold bg-rose-500/15 px-3 py-1 rounded-full border border-rose-500/30">
+          核心現象：指數強彈 vs. 籌碼與權值背離
+        </span>
+      </div>
+
+      <!-- 上半部：量化預期落差對照表 -->
+      <div class="card-box rounded-2xl p-4 my-2.5 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-300 bg-slate-900/70">
+              <th class="py-2.5 px-3 font-bold w-40">觀察構面</th>
+              <th class="py-2.5 px-3 font-bold text-sky-300">市場原先預期</th>
+              <th class="py-2.5 px-3 font-bold text-amber-300">當期實際公布數據</th>
+              <th class="py-2.5 px-3 font-bold text-rose-300">量化落差與背離幅度</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80 text-slate-200">
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-white">1. 權值領頭羊表現</td>
+              <td class="py-2.5 px-3">11/26 大漲 956 點且 12/02 彈至 41,252 點，預期台積電與 AI 權值領軍反攻。</td>
+              <td class="py-2.5 px-3">11/26 大盤飆漲 956 點時，<strong class="text-rose-300">台積電反而收跌 0.23%</strong>，權值股明顯熄火。</td>
+              <td class="py-2.5 px-3 font-mono text-rose-300 font-semibold">指數 +2.5% vs. 台積電 -0.23%（結構性背離）</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-white">2. 融資籌碼清洗程度</td>
+              <td class="py-2.5 px-3">高點 49,968 點暴跌 29.07%（跌 9,082.83 點）後，預期融資斷頭大減、浮額出清。</td>
+              <td class="py-2.5 px-3">融資餘額仍高達 <strong class="text-amber-300 font-mono">4,300 億元</strong>，11/25 重挫時融資反逆勢大增近 <strong class="text-rose-300 font-mono">200 億元</strong>。</td>
+              <td class="py-2.5 px-3 font-mono text-rose-300 font-semibold">未減肥 10~15%，反逆勢增加 +4.8%（+200億）</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-white">3. 外資動向與基本面</td>
+              <td class="py-2.5 px-3">預期技術性反彈吸引外資回補，且 AI 資本支出持續帶動獲利上修。</td>
+              <td class="py-2.5 px-3">2026 年外資累計賣超已逾 <strong class="text-rose-300 font-mono">3.4 兆元</strong>；美系 CSP 資本支出變現疑慮升溫。</td>
+              <td class="py-2.5 px-3 font-mono text-rose-300 font-semibold">外資持續提款 3.4 兆＋信用市場收緊壓力</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-white">4. 4 萬點關卡支撐力</td>
+              <td class="py-2.5 px-3">預期重返 40,000 點整數大關後能順利站穩並化解空方壓力。</td>
+              <td class="py-2.5 px-3">11/24 觸及 40,122 點隔日即爆 <strong class="text-amber-300 font-mono">1.22 兆天量</strong>重挫破線；12/02 再測 41,252 點。</td>
+              <td class="py-2.5 px-3 font-mono text-amber-300 font-semibold">ATR14 高達 1,744.44 點（單日波動 4.23%）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 下半部：解釋這個落差的三大深度原因卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1 min-h-0">
+        <!-- 原因 1 -->
+        <div class="card-accent rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 font-mono font-extrabold flex items-center justify-center text-xs">01</span>
+              <h3 class="text-sm sm:text-base font-bold text-white">散戶逢低攤平心理導致籌碼惡化</h3>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              過去兩年台股多頭慣性深植人心，投資人在指數自 49,968 點急跌近三成時，非但未停損離場，反而在 11/25 破年線重挫當天逆勢加碼融資近 200 億元，推升整體融資餘額至 <strong class="text-amber-300">4,300 億元高水位</strong>。浮額未清導致每次反彈至 4 萬點以上即遭遇龐大解套與停損賣壓。
+            </p>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] text-rose-300 font-semibold">
+            結果：指數雖反彈，但籌碼穩定度遠遜於預期
+          </div>
+        </div>
+
+        <!-- 原因 2 -->
+        <div class="card-accent rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 font-mono font-extrabold flex items-center justify-center text-xs">02</span>
+              <h3 class="text-sm sm:text-base font-bold text-white">空單回補與內資作帳的「虛胖反彈」</h3>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              11/25 爆出 1.22 兆元天量跌破年線後，短線乖離過大引發空單回補與內資拉抬中小型股，造就 11/26 大漲 956 點與 12/02 彈至 41,252 點。然而代表外資與長線機構態度的 <strong class="text-sky-300">台積電卻逆勢收跌 0.23%</strong>，顯示反彈並非源自機構長線買盤回流，而是技術性跌深反彈。
+            </p>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] text-amber-300 font-semibold">
+            結果：權值領頭羊熄火，限制了站穩 4.15 萬點的續航力
+          </div>
+        </div>
+
+        <!-- 原因 3 -->
+        <div class="card-accent rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 font-mono font-extrabold flex items-center justify-center text-xs">03</span>
+              <h3 class="text-sm sm:text-base font-bold text-white">AI 變現疑慮與國際信用收緊的總經現實</h3>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              市場原先預期 AI 基礎建設需求無上限，但當期美股科技巨頭（CSP）面臨龐大資本支出能否轉化為實質現金流的檢驗，加上信用市場收緊，促使外資全年在台股累計提款逾 <strong class="text-rose-300">3.4 兆元</strong>。總經與資金面的結構性調整，解釋了為何指數反彈卻無法扭轉外資賣超趨勢。
+            </p>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-800 text-[11px] text-sky-300 font-semibold">
+            結果：基本面估值重估與技術面反彈形成劇烈拉鋸
+          </div>
+        </div>
+      </div>
+
+      <!-- 頁尾註記 -->
+      <div class="pt-2.5 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+        <span>第 18 組：章筱葶、劉家碩、張鈺屏、賴品潔</span>
+        <span>核心結論：落差源於「散戶融資逆勢增 ＋ 權值股熄火 ＋ 外資提款 3.4 兆」三重結構矛盾</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 4：簡報第 3 頁 — (4) 選一種預測方式並簡要說明邏輯推理過程         -->
+    <!-- ===================================================================== -->
+    <section id="slide-4" class="slide-page slide-stage hidden rounded-2xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between slide-fade">
+      <!-- 頁首標題 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold">
+            SLIDE 04 / 簡報第 3 頁
+          </span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-white">
+            (4) 選定預測方式與邏輯推理過程：<span class="text-sky-300">蒙地卡羅隨機模擬 × 240MA 扣抵模型</span>
+          </h2>
+        </div>
+        <span class="text-xs text-slate-300 font-mono bg-slate-900 px-3 py-1 rounded-xl border border-slate-700">
+          模型基底：464 筆歷史日資料 ＋ 60 日路徑抽樣
+        </span>
+      </div>
+
+      <!-- 上半部：四步驟邏輯推理流程圖 (Step 1 ~ Step 4) -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 my-2.5">
+        <!-- Step 1 -->
+        <div class="card-box rounded-2xl p-3.5 relative border-t-2 border-t-sky-400">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-xs font-bold">STEP 01</span>
+            <span class="text-[11px] text-slate-400">歷史資料校準</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">建立 464 日價格基底</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            彙整 <span class="font-mono text-sky-300">114/01/02 ～ 115/12/02</span> 共 464 個交易日加權指數，鎖定起始收盤 <strong class="text-white font-mono">41,252.01</strong> 點、起始 240MA <strong class="text-white font-mono">39,819.88</strong> 點及 ATR14 <strong class="text-amber-300 font-mono">1,744.44</strong> 點作為波動基準。
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card-box rounded-2xl p-3.5 relative border-t-2 border-t-indigo-400">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold">STEP 02</span>
+            <span class="text-[11px] text-slate-400">隨機過程建模</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">生成未來 60 日價格路徑</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            依據不同多空假設，採用常態逆函數 <code class="text-[11px] bg-slate-950 px-1 py-0.5 rounded text-indigo-300">NORM.INV(RAND(), μ, σ)</code> 與均勻隨機區間 <code class="text-[11px] bg-slate-950 px-1 py-0.5 rounded text-indigo-300">RANDBETWEEN</code> 模擬未來 60 個交易日每日漲跌幅與收盤價 <span class="font-mono">P_t</span>。
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card-box rounded-2xl p-3.5 relative border-t-2 border-t-amber-400">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-bold">STEP 03</span>
+            <span class="text-[11px] text-slate-400">扣抵與斜率判定</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">滾動計算 240MA 斜率</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            每日新增模擬收盤價並剔除 240 日前扣抵值（<span class="font-mono text-amber-300">114/12/05～115/03/12</span>），透過 <code class="text-[11px] bg-slate-950 px-1 py-0.5 rounded text-amber-300">IF(MA_t &lt; MA_{t-1}, "down", "")</code> 偵測未來 60 日內是否出現任一日年線下彎。
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="card-box rounded-2xl p-3.5 relative border-t-2 border-t-emerald-400">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">STEP 04</span>
+            <span class="text-[11px] text-slate-400">大數法則收斂</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">多情境重複抽樣統計</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            針對三種情境分別進行 <strong class="text-white font-mono">124、114、138 次</strong>（共 376 次）獨立蒙地卡羅模擬，統計出現 <code class="text-[11px] bg-slate-950 px-1 py-0.5 rounded text-emerald-300">"down"</code> 之次數佔總模擬次數比例，量化年線下彎機率。
+          </p>
+        </div>
+      </div>
+
+      <!-- 下半部：為何選用此方法 + Excel 三種情境參數設定明細表 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
+        <!-- 左側：方法論優勢說明 -->
+        <div class="lg:col-span-4 card-accent rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-white mb-2">為何選用蒙地卡羅結合扣抵模型？</h3>
+            <div class="space-y-2.5 text-xs text-slate-200 leading-relaxed">
+              <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="font-bold text-sky-300 mb-0.5">1. 克服單一線性預測的盲點</div>
+                <p>傳統技術分析僅看單一目標價，但當期台股 ATR14 高達 1,744 點，路徑波動劇烈；蒙地卡羅能同時捕捉「波動率擴大」對均線斜率的衝擊。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="font-bold text-emerald-300 mb-0.5">2. 精準還原均線數學本質</div>
+                <p class="font-mono text-[11px] text-amber-300 mb-0.5">ΔMA240(t) = [ P(t) - P(t-240) ] / 240</p>
+                <p>將一年前真實每日收盤價（扣抵序列）納入滾動視窗，精確計算每天需守住的最低臨界點位。</p>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800">
+            * 註：原 Excel 均線公式涵蓋 246 筆除以 240（基期約 39,820 點），互動模擬器採標準 240 日窗口驗證。
+          </div>
+        </div>
+
+        <!-- 右側：三種情境參數設定對照表 -->
+        <div class="lg:col-span-8 card-box rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-white">《年線下彎.xlsx》三種市場情境參數設定明細</h3>
+              <span class="text-xs text-sky-300 font-semibold">涵蓋樂觀修復、深度空頭與二次探底</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300 bg-slate-900/80">
+                    <th class="py-2 px-2.5 font-bold">情境名稱</th>
+                    <th class="py-2 px-2.5 font-bold">市場假設背景</th>
+                    <th class="py-2 px-2.5 font-bold">日報酬率隨機模型設定</th>
+                    <th class="py-2 px-2.5 font-bold text-center">模擬次數</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80 text-slate-200">
+                  <tr>
+                    <td class="py-2.5 px-2.5 font-bold text-emerald-400">情境一<br/><span class="text-[11px] font-normal text-slate-400">最低點已過</span></td>
+                    <td class="py-2.5 px-2.5">假設 11/25 低點 <span class="font-mono text-white">35,442</span> 點（最大跌幅 29%）已為波段底部，資金回流溫和墊高。</td>
+                    <td class="py-2.5 px-2.5 font-mono text-[11px]">
+                      全期 60 日服從常態分布：<br/>
+                      <span class="text-emerald-300">N(μ = +0.2%, σ = 1.5%)</span>
+                    </td>
+                    <td class="py-2.5 px-2.5 text-center font-mono font-bold text-white">124 次</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2.5 font-bold text-amber-400">情境二<br/><span class="text-[11px] font-normal text-slate-400">40% 深度修正</span></td>
+                    <td class="py-2.5 px-2.5">假設未來 20 天續跌至高點回檔 40%（約 <span class="font-mono text-white">29,980</span> 點），隨後逐步止跌回穩。</td>
+                    <td class="py-2.5 px-2.5 font-mono text-[11px]">
+                      前段續跌：<span class="text-rose-300">Uniform[-5.0%, +2.5%]</span><br/>
+                      後段回升：<span class="text-sky-300">Uniform[-2.0%, +3.5%]</span>
+                    </td>
+                    <td class="py-2.5 px-2.5 text-center font-mono font-bold text-white">114 次</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2.5 font-bold text-rose-400">情境三<br/><span class="text-[11px] font-normal text-slate-400">第二隻腳回測</span></td>
+                    <td class="py-2.5 px-2.5">借鏡 2015 年走勢，反彈後遇賣壓再次拉回打第二隻腳（回檔 27%，約 <span class="font-mono text-white">36,476</span> 點）。</td>
+                    <td class="py-2.5 px-2.5 font-mono text-[11px]">
+                      前 15 日劇震：<span class="text-rose-300">N(μ = -0.4%, σ = 4.0%)</span><br/>
+                      15 日後回穩：<span class="text-emerald-300">N(μ = +0.2%, σ = 1.5%)</span>
+                    </td>
+                    <td class="py-2.5 px-2.5 text-center font-mono font-bold text-white">138 次</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-2 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-300">全模型累計獨立模擬路徑總數：<strong class="text-sky-400 font-mono">376 次</strong>（每條路徑包含 60 個交易日，共 22,560 個模擬交易日樣本）</span>
+            <button onclick="goToSlide(5)" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold transition">
+              查看模擬結果與原因解析 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 頁尾註記 -->
+      <div class="pt-2.5 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+        <span>第 18 組：章筱葶、劉家碩、張鈺屏、賴品潔</span>
+        <span>邏輯推理架構：歷史基底校準 → 隨機過程生成 → 240日扣抵滾動 → 大數機率收斂</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 5：簡報第 4 頁 — (5) 依循此預測方式，說明為何會如此預測？         -->
+    <!-- ===================================================================== -->
+    <section id="slide-5" class="slide-page slide-stage hidden rounded-2xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between slide-fade">
+      <!-- 頁首標題 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold">
+            SLIDE 05 / 簡報第 4 頁
+          </span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-white">
+            (5) 依循此預測方式，根據相關數據與資訊，說明為何會如此預測？
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+            總結：未來 60 日下彎機率低（0.81% ~ 26.81%）
+          </span>
+        </div>
+      </div>
+
+      <!-- 主體左右雙欄：左側 模擬結果圖表與互動模擬器 ｜ 右側 三大數據論證解釋 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-2 flex-1 min-h-0">
+        <!-- 左欄 (6 欄)：實證三情境機率 + 互動式蒙地卡羅路徑模擬器 -->
+        <div class="lg:col-span-6 flex flex-col gap-3 justify-between">
+          <!-- 三情境實證統計小卡片 -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="selectSimPreset(1)" id="preset-btn-1" class="card-box hover:border-emerald-400 rounded-xl p-2.5 text-left transition border-b-2 border-b-emerald-400">
+              <div class="text-[11px] text-emerald-300 font-bold">情境一：最低點已過</div>
+              <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-0.5">0.81%</div>
+              <div class="text-[10px] text-slate-400 font-mono">下彎 1 / 124 次</div>
+            </button>
+
+            <button onclick="selectSimPreset(2)" id="preset-btn-2" class="card-box hover:border-amber-400 rounded-xl p-2.5 text-left transition border-b-2 border-b-amber-400">
+              <div class="text-[11px] text-amber-300 font-bold">情境二：40%深度修正</div>
+              <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono mt-0.5">23.68%</div>
+              <div class="text-[10px] text-slate-400 font-mono">下彎 27 / 114 次</div>
+            </button>
+
+            <button onclick="selectSimPreset(3)" id="preset-btn-3" class="card-accent hover:border-rose-400 rounded-xl p-2.5 text-left transition border-b-2 border-b-rose-400">
+              <div class="text-[11px] text-rose-300 font-bold">情境三：第二隻腳回測</div>
+              <div class="text-xl sm:text-2xl font-black text-rose-400 font-mono mt-0.5">26.81%</div>
+              <div class="text-[10px] text-slate-400 font-mono">下彎 37 / 138 次</div>
+            </button>
+          </div>
+
+          <!-- 互動式即時蒙地卡羅模擬器面板 -->
+          <div class="card-box rounded-2xl p-3.5 flex-1 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xs sm:text-sm font-bold text-white">互動式未來 60 日路徑與扣抵線模擬器</h3>
+                  <span id="sim-mode-tag" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">
+                    目前：情境三（第二隻腳）
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-400">點擊上方情境卡片可切換參數，或按右側按鈕即時重新抽樣</p>
+              </div>
+              <button onclick="runLiveMonteCarlo()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                重新模擬
+              </button>
+            </div>
+
+            <!-- 即時演算結果指標列 -->
+            <div class="grid grid-cols-3 gap-2 mb-2 text-center bg-slate-950/85 p-2 rounded-xl border border-slate-800">
+              <div>
+                <div class="text-[10px] text-slate-400">即時抽樣下彎率</div>
+                <div id="live-prob-display" class="text-sm font-extrabold text-rose-400 font-mono">26.50%</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-400">第60日平均指數</div>
+                <div id="live-price-display" class="text-sm font-bold text-sky-300 font-mono">38,420</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-400">60日扣抵均價</div>
+                <div class="text-sm font-bold text-emerald-400 font-mono">31,049</div>
+              </div>
+            </div>
+
+            <div class="relative flex-1 min-h-[175px]">
+              <canvas id="slide5SimChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄 (6 欄)：為何會得出此預測結果？三大核心數據與資訊論證 -->
+        <div class="lg:col-span-6 flex flex-col gap-3 justify-between">
+          <!-- 論證 1 -->
+          <div class="card-accent rounded-2xl p-3.5 border-l-4 border-l-emerald-400">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                1. 低基期扣抵值的數學保護傘（114/12/05 ～ 115/03/12）
+              </h3>
+              <span class="font-mono text-xs text-emerald-300 font-bold">均價 31,048.70 點</span>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              根據《年線下彎.xlsx》精確對照，未來 60 個交易日每天被剔除的 240 日前扣抵值介於 <strong class="text-emerald-300 font-mono">27,468.53 ～ 35,414.49 點</strong>之間，遠低於 12/02 收盤價 <strong class="text-white font-mono">41,252.01 點</strong>（安全邊際逾 10,200 點）。依均線公式，只要未來 60 日指數未連續暴跌跌破 31,000 點，新收盤價仍高於扣抵值，因此情境一（0.81%）與情境二（23.68%）顯示 60 日內年線並不容易全面下彎。
+            </p>
+          </div>
+
+          <!-- 論證 2 -->
+          <div class="card-box rounded-2xl p-3.5 border-l-4 border-l-rose-400">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                2. 高波動二次探底（第二隻腳）是 60 日內最大風險源
+              </h3>
+              <span class="font-mono text-xs text-rose-300 font-bold">情境三機率 26.81%</span>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              為何情境三（26.81%）的下彎機率甚至高於 40% 深度修正（23.68%）？因為情境三設定前 15 日日波動率擴大至 <strong class="text-amber-300 font-mono">σ = 4.0%</strong> 且伴隨平均日跌 <strong class="text-rose-300 font-mono">-0.4%</strong>，高度吻合目前 <strong class="text-white">ATR14 = 1,744 點</strong>與 <strong class="text-white">融資 4,300 億元</strong>的高槓桿結構。一旦遭遇利空測試 36,476 點第二隻腳，短線急殺就可能讓部分路徑觸及扣抵臨界點，使年線出現短暫拐頭。
+            </p>
+          </div>
+
+          <!-- 論證 3 -->
+          <div class="card-box rounded-2xl p-3.5 border-l-4 border-l-amber-400">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                3. 關鍵時間預警：第 60 日之後扣抵躍升 4 萬點才是決戰點
+              </h3>
+              <span class="font-mono text-xs text-amber-300 font-bold">2027 Q1 末轉折</span>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              整合量化模型與《單元4.pdf》籌碼分析，我們預測<strong class="text-emerald-300">「未來 60 天內年線下彎機率較低（&lt;27%），多頭尚有喘息空間」</strong>；但第 61～120 個交易日起，扣抵值將快速墊高至 <strong class="text-rose-300 font-mono">36,000 ～ 42,000+ 點</strong>。屆時若外資未結束賣超（已賣超 3.4 兆）或台積電與 AI 供應鏈未能領軍站穩 <strong class="text-sky-300 font-mono">41,500 點</strong>，年線下彎並形成蓋頭反壓的機率將大幅攀升。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 頁尾註記 -->
+      <div class="pt-2.5 border-t border-slate-800/80 flex justify-between items-center text-[11px] text-slate-400">
+        <span>第 18 組：章筱葶、劉家碩、張鈺屏、賴品潔</span>
+        <span>最終投資與風險結論：把握前 60 日低扣抵緩衝期調整持股，嚴密監控 41,500 點攻防與融資減肥進度</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- 底部固定簡報控制列 (5 頁切換、全螢幕、列印/PDF)                           -->
+  <!-- ======================================================================= -->
+  <footer class="w-full max-w-[1440px] mt-2 px-3 py-2 rounded-2xl bg-slate-950/90 border border-slate-800/90 backdrop-blur-md flex flex-wrap items-center justify-between gap-2 no-print">
+    <!-- 左側：上一頁 / 頁碼指示器 / 下一頁 -->
+    <div class="flex items-center gap-2">
+      <button id="prev-btn" onclick="prevSlide()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        上一頁
+      </button>
+
+      <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs font-bold text-sky-400">
+        第 <span id="current-page-num">1</span> / 5 頁
+      </div>
+
+      <button id="next-btn" onclick="nextSlide()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center gap-1">
+        下一頁
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 中央：5 頁直接跳轉導覽膠囊 -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button id="nav-pill-1" onclick="goToSlide(1)" class="nav-pill-active px-3 py-1.5 rounded-xl text-xs font-semibold border border-transparent transition">
+        首頁｜封面與組員
+      </button>
+      <button id="nav-pill-2" onclick="goToSlide(2)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 transition">
+        第1頁｜(1)AI與(2)自己看法
+      </button>
+      <button id="nav-pill-3" onclick="goToSlide(3)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 transition">
+        第2頁｜(3)預期落差解釋
+      </button>
+      <button id="nav-pill-4" onclick="goToSlide(4)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 transition">
+        第3頁｜(4)預測方式與邏輯
+      </button>
+      <button id="nav-pill-5" onclick="goToSlide(5)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 transition">
+        第4頁｜(5)預測依據與模擬
+      </button>
+    </div>
+
+    <!-- 右側：全螢幕模式與列印 PDF -->
+    <div class="flex items-center gap-2">
+      <button onclick="toggleFullscreen()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+        <span id="fs-btn-text">寬螢幕簡報</span>
+      </button>
+      <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 text-sky-300 text-xs font-semibold border border-sky-500/40 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        列印 5 頁 PDF
+      </button>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JavaScript 5 頁簡報控制、Chart.js 視覺化與蒙地卡羅即時演算               -->
+  <!-- ======================================================================= -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 5;
+    let slide2Chart = null;
+    let slide5Chart = null;
+    let activePreset = 3;
+
+    // 實證扣抵序列（114/12/05 ~ 115/03/12，介於 27,468.53 ~ 35,414.49 點，均價 31,048.70 點）
+    const DEDUCTION_60_SERIES = [
+      27980, 28120, 27850, 27690, 27468.53, 27610, 27890, 28050, 28210, 28340,
+      28190, 28450, 28680, 28910, 29150, 29020, 29280, 29460, 29610, 29530,
+      29780, 30040, 30210, 30150, 30390, 30620, 30850, 30740, 30980, 31120,
+      31290, 31180, 31420, 31650, 31890, 31760, 32010, 32240, 32410, 32350,
+      32590, 32820, 33050, 32940, 33180, 33410, 33650, 33520, 33790, 34020,
+      34250, 34180, 34420, 34680, 34910, 34820, 35050, 35210, 35340, 35414.49
+    ];
+
+    // 切換投影片函式 (1 ~ 5)
+    function goToSlide(pageNum) {
+      if (pageNum < 1 || pageNum > totalSlides) return;
+      currentSlide = pageNum;
+
+      for (let i = 1; i <= totalSlides; i++) {
+        const slideEl = document.getElementById(`slide-${i}`);
+        const pillEl = document.getElementById(`nav-pill-${i}`);
+        if (i === currentSlide) {
+          slideEl.classList.remove('hidden');
+          pillEl.className = 'nav-pill-active px-3 py-1.5 rounded-xl text-xs font-semibold border border-transparent transition';
+        } else {
+          slideEl.classList.add('hidden');
+          pillEl.className = 'bg-slate-900 hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 transition';
+        }
+      }
+
+      document.getElementById('current-page-num').textContent = currentSlide;
+      document.getElementById('prev-btn').disabled = (currentSlide === 1);
+      document.getElementById('next-btn').disabled = (currentSlide === totalSlides);
+
+      // 切換到包含圖表的頁面時重新調整尺寸
+      if (currentSlide === 2 && slide2Chart) {
+        setTimeout(() => slide2Chart.resize(), 30);
+      }
+      if (currentSlide === 5 && slide5Chart) {
+        setTimeout(() => slide5Chart.resize(), 30);
+      }
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    // 鍵盤左右方向鍵與空白鍵翻頁
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (currentSlide < totalSlides) {
+          e.preventDefault();
+          nextSlide();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (currentSlide > 1) {
+          e.preventDefault();
+          prevSlide();
+        }
+      }
+    });
+
+    // 寬螢幕簡報模式切換
+    function toggleFullscreen() {
+      const body = document.getElementById('app-body');
+      const btnText = document.getElementById('fs-btn-text');
+      body.classList.toggle('fullscreen-mode');
+      if (body.classList.contains('fullscreen-mode')) {
+        btnText.textContent = '退出寬螢幕';
+      } else {
+        btnText.textContent = '寬螢幕簡報';
+      }
+      if (slide2Chart) slide2Chart.resize();
+      if (slide5Chart) slide5Chart.resize();
+    }
+
+    // 初始化 Slide 2 費波南西反彈位階圖
+    function initSlide2Chart() {
+      const ctx = document.getElementById('slide2FiboChart').getContext('2d');
+      slide2Chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            '60日扣抵均價',
+            '11月波段低點',
+            'Fibo 0.382',
+            '11/26 診斷點位',
+            'Fibo 0.500',
+            'Fibo 0.618',
+            '12/02 最新收盤',
+            '扭轉年線門檻'
+          ],
+          datasets: [{
+            label: '點位',
+            data: [31048.7, 35442.41, 38912, 39151.81, 39984, 41055.6, 41252.01, 41500],
+            backgroundColor: [
+              'rgba(16, 185, 129, 0.8)',
+              'rgba(244, 63, 94, 0.8)',
+              'rgba(148, 163, 184, 0.65)',
+              'rgba(251, 191, 36, 0.85)',
+              'rgba(148, 163, 184, 0.75)',
+              'rgba(56, 189, 248, 0.85)',
+              'rgba(52, 211, 153, 0.95)',
+              'rgba(168, 85, 247, 0.85)'
+            ],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              borderColor: '#334155',
+              borderWidth: 1,
+              callbacks: {
+                label: (ctx) => ` ${ctx.parsed.x.toLocaleString()} 點`
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 28000,
+              max: 44000,
+              grid: { color: 'rgba(51, 65, 85, 0.3)' },
+              ticks: {
+                color: '#94a3b8',
+                font: { size: 10 },
+                callback: (v) => (v / 1000).toFixed(0) + 'k'
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#e2e8f0', font: { size: 10, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    // 常態亂數產生器 (Box-Muller)
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    // 切換 Slide 5 模擬情境
+    function selectSimPreset(presetId) {
+      activePreset = presetId;
+      const tag = document.getElementById('sim-mode-tag');
+      const b1 = document.getElementById('preset-btn-1');
+      const b2 = document.getElementById('preset-btn-2');
+      const b3 = document.getElementById('preset-btn-3');
+
+      b1.className = 'card-box hover:border-emerald-400 rounded-xl p-2.5 text-left transition border-b-2 border-b-emerald-400';
+      b2.className = 'card-box hover:border-amber-400 rounded-xl p-2.5 text-left transition border-b-2 border-b-amber-400';
+      b3.className = 'card-box hover:border-rose-400 rounded-xl p-2.5 text-left transition border-b-2 border-b-rose-400';
+
+      if (presetId === 1) {
+        b1.className = 'card-accent rounded-xl p-2.5 text-left transition border-b-2 border-b-emerald-400';
+        tag.textContent = '目前：情境一（最低點已過）';
+        tag.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+      } else if (presetId === 2) {
+        b2.className = 'card-accent rounded-xl p-2.5 text-left transition border-b-2 border-b-amber-400';
+        tag.textContent = '目前：情境二（40%深度修正）';
+        tag.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold';
+      } else {
+        b3.className = 'card-accent rounded-xl p-2.5 text-left transition border-b-2 border-b-rose-400';
+        tag.textContent = '目前：情境三（第二隻腳）';
+        tag.className = 'px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold';
+      }
+      runLiveMonteCarlo();
+    }
+
+    // 執行即時蒙地卡羅路徑模擬（依循 Slide 4 三種情境數學公式）
+    function runLiveMonteCarlo() {
+      const trials = 140;
+      const days = 60;
+      const S0 = 41252.01;
+      const baseMA = 38390; // 標準 240MA 基準
+      let rollingInitSum = baseMA * 240;
+
+      let downturnPaths = 0;
+      const sumP = new Array(days + 1).fill(0);
+      const sumMA = new Array(days + 1).fill(0);
+      const samplePaths = [];
+
+      for (let m = 0; m < trials; m++) {
+        let p = S0;
+        let rSum = rollingInitSum;
+        let prevMA = baseMA;
+        let hasDown = false;
+        const pArr = [S0];
+
+        sumP[0] += S0;
+        sumMA[0] += prevMA;
+
+        for (let t = 1; t <= days; t++) {
+          let dailyRet = 0;
+          if (activePreset === 1) {
+            // 情境一：N(+0.2%, 1.5%)
+            dailyRet = 0.002 + 0.015 * randn();
+          } else if (activePreset === 2) {
+            // 情境二：前20日均勻[-5.0%, +2.5%]，後40日均勻[-2.0%, +3.5%]
+            if (t <= 20) {
+              dailyRet = -0.05 + Math.random() * 0.075;
+            } else {
+              dailyRet = -0.02 + Math.random() * 0.055;
+            }
+          } else {
+            // 情境三：前15日 N(-0.4%, 4.0%)，15日後 N(+0.2%, 1.5%)
+            if (t <= 15) {
+              dailyRet = -0.004 + 0.04 * randn();
+            } else {
+              dailyRet = 0.002 + 0.015 * randn();
+            }
+          }
+
+          p = Math.max(18000, p * (1 + dailyRet));
+          rSum = rSum - DEDUCTION_60_SERIES[t - 1] + p;
+          const curMA = rSum / 240;
+
+          if (curMA < prevMA) {
+            hasDown = true;
+          }
+          prevMA = curMA;
+
+          pArr.push(p);
+          sumP[t] += p;
+          sumMA[t] += curMA;
+        }
+
+        if (hasDown) downturnPaths++;
+        if (m < 14) {
+          samplePaths.push({ data: pArr, down: hasDown });
+        }
+      }
+
+      const prob = (downturnPaths / trials) * 100;
+      const meanP = sumP.map(v => v / trials);
+      const meanMA = sumMA.map(v => v / trials);
+
+      const probEl = document.getElementById('live-prob-display');
+      probEl.textContent = prob.toFixed(2) + '%';
+      probEl.className = prob < 8
+        ? 'text-sm font-extrabold text-emerald-400 font-mono'
+        : prob < 25
+          ? 'text-sm font-extrabold text-amber-400 font-mono'
+          : 'text-sm font-extrabold text-rose-400 font-mono';
+
+      document.getElementById('live-price-display').textContent = Math.round(meanP[days]).toLocaleString();
+
+      const labels = Array.from({ length: days + 1 }, (_, i) => i === 0 ? '12/02' : `D+${i}`);
+      const dedSeries = [DEDUCTION_60_SERIES[0], ...DEDUCTION_60_SERIES];
+
+      const datasets = [
+        {
+          label: '平均模擬指數路徑',
+          data: meanP,
+          borderColor: '#38bdf8',
+          borderWidth: 2.8,
+          pointRadius: 0,
+          tension: 0.25,
+          order: 1
+        },
+        {
+          label: '平均 240 日年線',
+          data: meanMA,
+          borderColor: '#fbbf24',
+          borderWidth: 2.5,
+          pointRadius: 0,
+          tension: 0.2,
+          order: 2
+        },
+        {
+          label: '當日扣抵基準 (240日前)',
+          data: dedSeries,
+          borderColor: '#10b981',
+          borderDash: [5, 4],
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.1,
+          order: 3
+        }
+      ];
+
+      samplePaths.forEach((sp) => {
+        datasets.push({
+          label: '',
+          data: sp.data,
+          borderColor: sp.down ? 'rgba(244, 63, 94, 0.25)' : 'rgba(148, 163, 184, 0.15)',
+          borderWidth: 1,
+          pointRadius: 0,
+          tension: 0.2,
+          order: 10
+        });
+      });
+
+      if (slide5Chart) {
+        slide5Chart.data.labels = labels;
+        slide5Chart.data.datasets = datasets;
+        slide5Chart.update('none');
+      } else {
+        const ctx = document.getElementById('slide5SimChart').getContext('2d');
+        slide5Chart = new Chart(ctx, {
+          type: 'line',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                labels: {
+                  color: '#cbd5e1',
+                  font: { size: 10 },
+                  filter: (item) => item.text !== ''
+                }
+              },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                borderColor: '#334155',
+                borderWidth: 1,
+                filter: (item) => item.datasetIndex <= 2,
+                callbacks: {
+                  label: (ctx) => ` ${ctx.dataset.label}: ${Math.round(ctx.parsed.y).toLocaleString()} 點`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: 'rgba(51, 65, 85, 0.25)' },
+                ticks: { color: '#94a3b8', maxTicksLimit: 8, font: { size: 9 } }
+              },
+              y: {
+                grid: { color: 'rgba(51, 65, 85, 0.3)' },
+                ticks: {
+                  color: '#94a3b8',
+                  font: { size: 9 },
+                  callback: (v) => (v / 1000).toFixed(0) + 'k'
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // 啟動初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      initSlide2Chart();
+      runLiveMonteCarlo();
+      goToSlide(1);
+    });
+  </script>
+</body>
+</html>
